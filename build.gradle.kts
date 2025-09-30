@@ -2,30 +2,37 @@ plugins {
     `maven-publish`
     `java-gradle-plugin`
     `jacoco`
-    kotlin("jvm") version "1.3.21"
-    id("com.gradle.plugin-publish") version "0.11.0"
+    kotlin("jvm") version "2.2.20"
+    id("com.gradle.plugin-publish") version "1.3.1"
 }
 
 group = "io.wusa"
-version = "2.3.7"
+version = "2.4.0"
+
+
 
 dependencies {
     implementation(kotlin("stdlib-jdk8"))
-    testImplementation("org.junit.jupiter:junit-jupiter:5.4.0")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.4.0")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.0")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.11.0")
     testImplementation("io.mockk:mockk:1.9")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.4.0")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.11.0")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 repositories {
-    jcenter()
     mavenCentral()
 }
 
-tasks.named<JacocoReport>("jacocoTestReport").configure {
-    reports.xml.isEnabled = true
-    reports.html.isEnabled = false
-    dependsOn(tasks.named("test"))
+java {
+    sourceCompatibility = JavaVersion.VERSION_24
+    targetCompatibility = JavaVersion.VERSION_24
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_24)
+    }
 }
 
 tasks.withType<Test> {
@@ -36,7 +43,7 @@ tasks.withType<Test> {
 }
 
 tasks.withType<Wrapper> {
-    gradleVersion = "5.1.1"
+    gradleVersion = "9.1.0"
 }
 
 gradlePlugin {
@@ -48,13 +55,6 @@ gradlePlugin {
             implementationClass = "io.wusa.SemverGitPlugin"
         }
     }
-}
-
-pluginBundle {
-    website = "https://github.com/ilovemilk/semver-git-plugin"
-    vcsUrl = "https://github.com/ilovemilk/semver-git-plugin"
-    description = "Project versioning based on semantic versioning via git tags"
-    tags = listOf("git", "kotlin", "semver", "semantic-versioning", "version", "semantic", "release")
 }
 
 publishing {
