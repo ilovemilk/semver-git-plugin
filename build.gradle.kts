@@ -43,7 +43,7 @@ tasks.withType<Test> {
 }
 
 tasks.withType<Wrapper> {
-    gradleVersion = "9.1.0"
+    gradleVersion = "8.14.3"
 }
 
 gradlePlugin {
